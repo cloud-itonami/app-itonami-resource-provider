@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-resource-provider-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiResourceProvider",
+  "ontologySha256": "1edf7af3d79f6a4da4c708b65f55d9ba370631b0da7660be6cb709ff499ce363",
+  "ontologyMetadataSha256": "c9d628fee4d27aee15d04c9062bb7f512058cb181fb45a21adca9d582198f794",
+  "sdkTreeSha256": "cd6cf721dbca99bdce585f95eb81078481085c87c85216aad7d8f47df8c63fcc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "76e929cb714ae11a4272bb2cdb0bd3cd7019115e877ffba5ad393efb7477a38b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2643e3b2061f6d9fd238a10386c2361f110fb0da9adffd60049fd11e24dfa00b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "eb44fe6ddeae5b4b1546f8c00b4c0c8ff23a76d6f94cc2bfa85dbcbdccae2057"
+    },
+    {
+      "path": "sdk/ontology/actions/publishResourceListing.ts",
+      "sha256": "07ba25d2dcd0d1ba7d2b7be6ebb6629df8796dd6d1e783f6bcacebf7ebc3a656"
+    },
+    {
+      "path": "sdk/ontology/actions/recomputeContributionStat.ts",
+      "sha256": "026b8876f52520b4d528c5eea9d2c61080a838ebd3ee9bdeec0c162105fde29a"
+    },
+    {
+      "path": "sdk/ontology/actions/registerProviderProfile.ts",
+      "sha256": "cbe42456e09cb9bc51e26fefc44e4e448658ab6f0392e7513b238609e4dc2cd0"
+    },
+    {
+      "path": "sdk/ontology/actions/settleRewardLedgerEntry.ts",
+      "sha256": "42b6729e1435f6db2bd15581b75c72d2be312a53993c82df40abbed8d8e618e4"
+    },
+    {
+      "path": "sdk/ontology/actions/submitContributionEntry.ts",
+      "sha256": "96ff8df76c58eb0e211039b8469f05e0f085345c887c392d4c24e2c55f796c98"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ee533421e9def81db1b32133c7ef361fe9f538a08b0f7050ab62d87ef44f16c9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "25762fc38fd4ffd2f44887348d57ec27b6d84345bc6cc4bf9be8c8c654e1cbf8"
+    },
+    {
+      "path": "sdk/ontology/objects/ContributionEntry.ts",
+      "sha256": "f946c8efd6d533480995436f3181c8340a176ad76aafe1f86f31f86ac69f8c37"
+    },
+    {
+      "path": "sdk/ontology/objects/ContributionStat.ts",
+      "sha256": "12bf85b49cd65c70ada598b5bacd38ce7e0055f8a1b3fbb3bca5ec5c228e75c3"
+    },
+    {
+      "path": "sdk/ontology/objects/ProviderProfile.ts",
+      "sha256": "05be712dec44d30e12ddcff34057c160fbb3efab41b3e5fb6fa64d4c7bb53066"
+    },
+    {
+      "path": "sdk/ontology/objects/ResourceListing.ts",
+      "sha256": "f69462296e03781679967477e5702dd8ef83e74c8c0e88d9aecb7b9a58b5abd4"
+    },
+    {
+      "path": "sdk/ontology/objects/RewardBalance.ts",
+      "sha256": "de98a3a3fbe6e39fc8c552224af4746f76ea4c9500377aeb4aba6196a60439a2"
+    },
+    {
+      "path": "sdk/ontology/objects/RewardLedgerEntry.ts",
+      "sha256": "186320b30f513d3a9e1845015c8128d12480c9aae3e83c86d0eb40f606a0b25a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

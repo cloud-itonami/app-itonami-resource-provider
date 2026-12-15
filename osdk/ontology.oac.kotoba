@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-resource-provider
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.resourceprovidernetwork.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-resource-provider")
+  (:iri-base "https://itonami.cloud/ns/resource-provider-network#")
+
+  (class :resource-provider-network/ResourceListing
+    (:extends [:kotoba/Resource])
+    (:implements [:resource-provider-network/DomainGovernedArtifact])
+    (:primary-key :resource-provider-network/listingId)
+    (:required [:resource-provider-network/listingId :resource-provider-network/resourceType :resource-provider-network/capacityUnits :resource-provider-network/unitPrice :resource-provider-network/availabilityWindow :resource-provider-network/isPlaintext :resource-provider-network/providerDid])
+    (:invariant "All properties of sealed objectTypes must have ciphertext-typed values; plaintext access to sealed collections must be rejected.")
+    (:meaning "Enforces that providerProfile, contributionEntry, rewardLedgerEntry, and rewardBalance are only accessible via sdk.encryptedWrite/encryptedR"))
+
+  (class :resource-provider-network/ProviderProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:resource-provider-network/DomainGovernedArtifact])
+    (:primary-key :resource-provider-network/providerDid)
+    (:required [:resource-provider-network/providerDid :resource-provider-network/encryptedDisplayName :resource-provider-network/encryptedContactInfo :resource-provider-network/registrationTimestamp :resource-provider-network/trustTier :resource-provider-network/isSealed])
+    (:invariant "All properties of plaintext objectTypes must be stored via sdk.write and must not contain encrypted payloads.")
+    (:meaning "Guarantees that resourceListing and contributionStat are always readable in plaintext by the substrate for public catalog and aggregate purp"))
+
+  (class :resource-provider-network/ContributionEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:resource-provider-network/DomainGovernedArtifact])
+    (:primary-key :resource-provider-network/contributionId)
+    (:required [:resource-provider-network/contributionId :resource-provider-network/encryptedPayloadRef :resource-provider-network/contributionTimestamp :resource-provider-network/capacityDelivered :resource-provider-network/verificationStatus :resource-provider-network/providerDid])
+    (:invariant "isFinalized must be true only after settlement; no update action may mutate a finalized ledger entry.")
+    (:meaning "Ensures that once a RewardLedgerEntry is finalized, it cannot be modified or reversed."))
+
+  (class :resource-provider-network/RewardLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:resource-provider-network/DomainGovernedArtifact])
+    (:primary-key :resource-provider-network/ledgerEntryId)
+    (:required [:resource-provider-network/ledgerEntryId :resource-provider-network/encryptedAmount :resource-provider-network/encryptedCurrency :resource-provider-network/settlementTimestamp :resource-provider-network/isFinalized :resource-provider-network/contributionId])
+    (:invariant "Read-cap on ProviderProfile is restricted to the owner DID plus explicitly listed recipients; no other principal may decrypt.")
+    (:meaning "Binds provider PII (encryptedDisplayName, encryptedContactInfo) to the owner DID and explicit recipients per ADR-2605181100."))
+
+  (class :resource-provider-network/RewardBalance
+    (:extends [:kotoba/Resource])
+    (:implements [:resource-provider-network/DomainGovernedArtifact])
+    (:primary-key :resource-provider-network/providerDid)
+    (:required [:resource-provider-network/providerDid :resource-provider-network/encryptedTotalBalance :resource-provider-network/lastUpdatedTimestamp :resource-provider-network/hasPendingRewards])
+    (:invariant "Only contributions with verificationStatus equal to 'verified' may be included in ContributionStat aggregation or trigger RewardLedgerEntry")
+    (:meaning "Controls the lifecycle of ContributionEntry from pending through verified or rejected states."))
+
+  (class :resource-provider-network/ContributionStat
+    (:extends [:kotoba/Resource])
+    (:implements [:resource-provider-network/DomainGovernedArtifact])
+    (:primary-key :resource-provider-network/statId)
+    (:required [:resource-provider-network/statId :resource-provider-network/resourceType :resource-provider-network/totalCapacityContributed :resource-provider-network/contributionCount :resource-provider-network/aggregationTimestamp :resource-provider-network/listingId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Plaintext aggregate statistic derived from contributions, used for public catalog analytics."))
+
+  (relation :resource-provider-network/providerOffersListing
+    (:from :resource-provider-network/ProviderProfile)
+    (:to :resource-provider-network/ResourceListing)
+    (:foreign-key :resource-provider-network/providerDid))
+
+  (relation :resource-provider-network/providerMakesContribution
+    (:from :resource-provider-network/ProviderProfile)
+    (:to :resource-provider-network/ContributionEntry)
+    (:foreign-key :resource-provider-network/providerDid))
+
+  (relation :resource-provider-network/contributionEarnsReward
+    (:from :resource-provider-network/ContributionEntry)
+    (:to :resource-provider-network/RewardLedgerEntry)
+    (:foreign-key :resource-provider-network/contributionId))
+
+  (relation :resource-provider-network/providerHoldsBalance
+    (:from :resource-provider-network/ProviderProfile)
+    (:to :resource-provider-network/RewardBalance)
+    (:foreign-key :resource-provider-network/providerDid))
+
+  (relation :resource-provider-network/listingAggregatesStats
+    (:from :resource-provider-network/ResourceListing)
+    (:to :resource-provider-network/ContributionStat)
+    (:foreign-key :resource-provider-network/listingId))
+
+  (action :resource-provider-network/register-provider-profile
+    (:target :resource-provider-network/ProviderProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new sealed provider profile with encrypted PII fields via sdk.encryptedWrite."))
+
+  (action :resource-provider-network/publish-resource-listing
+    (:target :resource-provider-network/ResourceListing)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new plaintext resource listing entry in the public catalog via sdk.write."))
+
+  (action :resource-provider-network/submit-contribution-entry
+    (:target :resource-provider-network/ContributionEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a sealed contribution with encrypted payload reference via sdk.encryptedWrite."))
+
+  (action :resource-provider-network/settle-reward-ledger-entry
+    (:target :resource-provider-network/RewardLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize a reward ledger entry, marking it as irreversible and updating the provider balance."))
+
+  (action :resource-provider-network/recompute-contribution-stat
+    (:target :resource-provider-network/ContributionStat)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculate the plaintext aggregate statistic from verified contributions."))
+
+)
