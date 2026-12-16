@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-resource-provider
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.resourceprovidernetwork.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-resource-provider")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2122)
+    (:md/sha256 "705cfddf4e9bc3ef6930fffaf86b4d74d30a274a027aa2861d38c2d0bfe67f7c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3927)
+    (:md/sha256 "5a0bf379c246bed39aeb053a9cfca8c924abbf4c57416a4beceb2078d59d0f49"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 7389)
+    (:md/sha256 "408cc6aef00677ce25f312178500caba678bb8ccdf7d01293553a2390473056e"))
+
+)

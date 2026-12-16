@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProviderProfile } from './ProviderProfile.js';
+import type { ContributionStat } from './ContributionStat.js';
 import type { RewardLedgerEntry } from './RewardLedgerEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,37 +19,39 @@ import type {
 
 export namespace ContributionEntry {
   export type PropertyKeys =
-    | 'capacityDelivered'
-    | 'contributionId'
+    | 'canonicalTargetId'
+    | 'contributionDigest'
     | 'contributionTimestamp'
     | 'createdAt'
     | 'egressPermitted'
-    | 'encryptedPayloadRef'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'providerDid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'unitsDelivered'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationStatus';
+    | 'validationDigest';
 
   export interface Links {
+    readonly ledgerEntries: RewardLedgerEntry.ObjectSet;
     readonly provider: $SingleLinkAccessor<ProviderProfile>;
-    readonly rewardEntries: RewardLedgerEntry.ObjectSet;
+    readonly stats: ContributionStat.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityDelivered'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityDelivered: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContributionId'
+     *   display name: 'ContributionDigest'
      */
-    readonly contributionId: $PropType['string'];
+    readonly contributionDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +73,9 @@ export namespace ContributionEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EncryptedPayloadRef'
+     *   display name: 'EntityId'
      */
-    readonly encryptedPayloadRef: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,9 +91,21 @@ export namespace ContributionEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly providerDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitsDelivered'
+     */
+    readonly unitsDelivered: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +118,6 @@ export namespace ContributionEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationStatus'
-     */
-    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,16 +139,16 @@ export interface ContributionEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ContributionEntry';
-  primaryKeyApiName: 'contributionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ContributionEntry.ObjectSet;
     props: ContributionEntry.Props;
     linksType: ContributionEntry.Links;
     strictProps: ContributionEntry.StrictProps;
-    requiredProps: 'contributionId';
+    requiredProps: 'entityId';
     apiName: 'ContributionEntry';
-    description: 'Sealed record of a single resource contribution made by a provider, including payload references.';
+    description: "Sealed (E2E) record of a provider's actual resource contribution to the network. Contains contributed content and is readable only by the owner DID.";
     displayName: 'Contribution Entry';
     icon: {
       type: 'blueprint';
@@ -148,31 +157,32 @@ export interface ContributionEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      ledgerEntries: $ObjectMetadata.Link<RewardLedgerEntry, true>;
       provider: $ObjectMetadata.Link<ProviderProfile, false>;
-      rewardEntries: $ObjectMetadata.Link<RewardLedgerEntry, true>;
+      stats: $ObjectMetadata.Link<ContributionStat, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'contributionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityDelivered'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityDelivered: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContributionId'
+       *   display name: 'ContributionDigest'
        */
-      contributionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      contributionDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +204,9 @@ export interface ContributionEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EncryptedPayloadRef'
+       *   display name: 'EntityId'
        */
-      encryptedPayloadRef: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +222,21 @@ export interface ContributionEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderDid'
+       *   display name: 'OntologyVerificationState'
        */
-      providerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitsDelivered'
+       */
+      unitsDelivered: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,16 +249,10 @@ export interface ContributionEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationStatus'
-       */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ContributionEntry';
     status: 'ACTIVE';
-    titleProperty: 'contributionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +262,7 @@ export const ContributionEntry = {
   type: 'object',
   apiName: 'ContributionEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'contributionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ContributionEntry',

@@ -2,7 +2,7 @@
   "actionTypes": {
     "publish-resource-listing": {
       "apiName": "publish-resource-listing",
-      "description": "Create a new plaintext resource listing entry in the public catalog via sdk.write.",
+      "description": "Publishes a plaintext resource listing to the public catalog, linking it to the provider's profile.",
       "displayName": "Publish Resource Listing",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "availabilityWindow": {
+        "active": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "AvailabilityWindow",
+          "displayName": "Active",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -44,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,30 +127,30 @@
             }
           }
         },
-        "isPlaintext": {
+        "listingTimestamp": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsPlaintext",
+          "displayName": "ListingTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "listingId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ListingId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "providerDid": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderDid",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,8 +196,8 @@
     },
     "recompute-contribution-stat": {
       "apiName": "recompute-contribution-stat",
-      "description": "Recalculate the plaintext aggregate statistic from verified contributions.",
-      "displayName": "Recompute Contribution Statistic",
+      "description": "Recalculates plaintext aggregate statistics from sealed contribution entries, updating totals and quality scores.",
+      "displayName": "Recompute Contribution Stat",
       "operations": [
         {
           "objectTypeApiName": "ContributionStat",
@@ -187,22 +205,22 @@
         }
       ],
       "parameters": {
-        "aggregationTimestamp": {
+        "averageQualityScore": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AggregationTimestamp",
-          "required": false,
+          "displayName": "AverageQualityScore",
+          "required": true,
           "typeClasses": []
         },
-        "contributionCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ContributionCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -220,6 +238,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -285,39 +312,48 @@
             }
           }
         },
-        "listingId": {
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ListingId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "resourceType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ResourceType",
-          "required": true,
-          "typeClasses": []
-        },
-        "statId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StatId",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalCapacityContributed": {
+        "recomputeCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TotalCapacityContributed",
+          "displayName": "RecomputeCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalUnitsDelivered": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalUnitsDelivered",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +381,7 @@
     },
     "register-provider-profile": {
       "apiName": "register-provider-profile",
-      "description": "Create a new sealed provider profile with encrypted PII fields via sdk.encryptedWrite.",
+      "description": "Creates a new sealed provider profile with E2E encryption, binding the owner DID to the profile for read-cap enforcement.",
       "displayName": "Register Provider Profile",
       "operations": [
         {
@@ -354,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -372,21 +417,12 @@
           "required": true,
           "typeClasses": []
         },
-        "encryptedContactInfo": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EncryptedContactInfo",
-          "required": true,
-          "typeClasses": []
-        },
-        "encryptedDisplayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EncryptedDisplayName",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -452,21 +488,21 @@
             }
           }
         },
-        "isSealed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSealed",
-          "required": false,
-          "typeClasses": []
-        },
-        "providerDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderDid",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "providerAlias": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProviderAlias",
           "required": true,
           "typeClasses": []
         },
@@ -479,12 +515,21 @@
           "required": true,
           "typeClasses": []
         },
-        "trustTier": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TrustTier",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sealedDataDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SealedDataDigest",
           "required": false,
           "typeClasses": []
         },
@@ -505,6 +550,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verificationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationStatus",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.register-provider-profile",
@@ -512,7 +566,7 @@
     },
     "settle-reward-ledger-entry": {
       "apiName": "settle-reward-ledger-entry",
-      "description": "Finalize a reward ledger entry, marking it as irreversible and updating the provider balance.",
+      "description": "Marks a pending reward ledger entry as settled and updates the provider's sealed reward balance accordingly.",
       "displayName": "Settle Reward Ledger Entry",
       "operations": [
         {
@@ -521,12 +575,12 @@
         }
       ],
       "parameters": {
-        "contributionId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContributionId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -548,21 +602,12 @@
           "required": true,
           "typeClasses": []
         },
-        "encryptedAmount": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EncryptedAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "encryptedCurrency": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EncryptedCurrency",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -628,21 +673,48 @@
             }
           }
         },
-        "isFinalized": {
+        "ledgerSequence": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "IsFinalized",
+          "displayName": "LedgerSequence",
           "required": false,
           "typeClasses": []
         },
-        "ledgerEntryId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LedgerEntryId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rewardAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RewardAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "settled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Settled",
           "required": true,
           "typeClasses": []
         },
@@ -679,7 +751,7 @@
     },
     "submit-contribution-entry": {
       "apiName": "submit-contribution-entry",
-      "description": "Record a sealed contribution with encrypted payload reference via sdk.encryptedWrite.",
+      "description": "Records a sealed contribution entry with validation digest binding, linking the contribution to the provider profile.",
       "displayName": "Submit Contribution Entry",
       "operations": [
         {
@@ -688,21 +760,21 @@
         }
       ],
       "parameters": {
-        "capacityDelivered": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CapacityDelivered",
-          "required": true,
-          "typeClasses": []
-        },
-        "contributionId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContributionId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contributionDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContributionDigest",
           "required": true,
           "typeClasses": []
         },
@@ -733,12 +805,12 @@
           "required": true,
           "typeClasses": []
         },
-        "encryptedPayloadRef": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EncryptedPayloadRef",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -804,13 +876,31 @@
             }
           }
         },
-        "providerDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderDid",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "unitsDelivered": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "UnitsDelivered",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -830,15 +920,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verificationStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerificationStatus",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.submit-contribution-entry",
@@ -847,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-resource-provider under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ContributionEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -969,16 +1042,24 @@
           "apiName": "provider",
           "cardinality": "ONE",
           "displayName": "provider",
-          "foreignKeyPropertyApiName": "providerDid",
-          "linkTypeRid": "ri.ProviderProfile.provider-makes-contribution.ContributionEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProviderProfile.provider-submitted-contribution.ContributionEntry",
           "objectTypeApiName": "ProviderProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "rewardEntries",
+          "apiName": "stats",
           "cardinality": "MANY",
-          "displayName": "rewardEntries",
-          "linkTypeRid": "ri.ContributionEntry.contribution-earns-reward.RewardLedgerEntry",
+          "displayName": "stats",
+          "linkTypeRid": "ri.ContributionEntry.contribution-aggregated-into-stat.ContributionStat",
+          "objectTypeApiName": "ContributionStat",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ledgerEntries",
+          "cardinality": "MANY",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.ContributionEntry.contribution-earns-ledger-entry.RewardLedgerEntry",
           "objectTypeApiName": "RewardLedgerEntry",
           "status": "ACTIVE"
         }
@@ -987,7 +1068,7 @@
         "aliases": [],
         "apiName": "ContributionEntry",
         "datasources": [],
-        "description": "Sealed record of a single resource contribution made by a provider, including payload references.",
+        "description": "Sealed (E2E) record of a provider's actual resource contribution to the network. Contains contributed content and is readable only by the owner DID.",
         "displayName": "Contribution Entry",
         "icon": {
           "color": "#2D72D2",
@@ -995,26 +1076,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "contributionId",
+        "primaryKey": "entityId",
         "properties": {
-          "capacityDelivered": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CapacityDelivered",
-            "rid": "ri.ContributionEntry.capacityDelivered",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContributionEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contributionId": {
+          "contributionDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContributionId",
-            "rid": "ri.ContributionEntry.contributionId",
+            "displayName": "ContributionDigest",
+            "rid": "ri.ContributionEntry.contributionDigest",
             "status": {
               "type": "active"
             },
@@ -1057,12 +1138,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "encryptedPayloadRef": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EncryptedPayloadRef",
-            "rid": "ri.ContributionEntry.encryptedPayloadRef",
+            "displayName": "EntityId",
+            "rid": "ri.ContributionEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1093,12 +1174,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderDid",
-            "rid": "ri.ContributionEntry.providerDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContributionEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContributionEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitsDelivered": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "UnitsDelivered",
+            "rid": "ri.ContributionEntry.unitsDelivered",
             "status": {
               "type": "active"
             },
@@ -1128,30 +1233,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verificationStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationStatus",
-            "rid": "ri.ContributionEntry.verificationStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ContributionEntry",
         "status": "ACTIVE",
-        "titleProperty": "contributionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ContributionStat": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,12 +1253,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "listing",
+          "apiName": "contributions",
           "cardinality": "ONE",
-          "displayName": "listing",
-          "foreignKeyPropertyApiName": "listingId",
-          "linkTypeRid": "ri.ResourceListing.listing-aggregates-stats.ContributionStat",
-          "objectTypeApiName": "ResourceListing",
+          "displayName": "contributions",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ContributionEntry.contribution-aggregated-into-stat.ContributionStat",
+          "objectTypeApiName": "ContributionEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1173,34 +1266,34 @@
         "aliases": [],
         "apiName": "ContributionStat",
         "datasources": [],
-        "description": "Plaintext aggregate statistic derived from contributions, used for public catalog analytics.",
-        "displayName": "Contribution Statistic",
+        "description": "Plaintext aggregate statistics derived from sealed contribution entries. Contains no PII and is readable by the substrate.",
+        "displayName": "Contribution Stat",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "statId",
+        "primaryKey": "entityId",
         "properties": {
-          "aggregationTimestamp": {
+          "averageQualityScore": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "AggregationTimestamp",
-            "rid": "ri.ContributionStat.aggregationTimestamp",
+            "displayName": "AverageQualityScore",
+            "rid": "ri.ContributionStat.averageQualityScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contributionCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ContributionCount",
-            "rid": "ri.ContributionStat.contributionCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContributionStat.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1231,6 +1324,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ContributionStat.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1255,48 +1360,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "listingId": {
+          "lastUpdated": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ListingId",
-            "rid": "ri.ContributionStat.listingId",
+            "displayName": "LastUpdated",
+            "rid": "ri.ContributionStat.lastUpdated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resourceType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResourceType",
-            "rid": "ri.ContributionStat.resourceType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContributionStat.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "statId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StatId",
-            "rid": "ri.ContributionStat.statId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalCapacityContributed": {
+          "recomputeCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalCapacityContributed",
-            "rid": "ri.ContributionStat.totalCapacityContributed",
+            "displayName": "RecomputeCount",
+            "rid": "ri.ContributionStat.recomputeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContributionStat.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalUnitsDelivered": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalUnitsDelivered",
+            "rid": "ri.ContributionStat.totalUnitsDelivered",
             "status": {
               "type": "active"
             },
@@ -1330,14 +1447,14 @@
         },
         "rid": "ri.ContributionStat",
         "status": "ACTIVE",
-        "titleProperty": "statId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProviderProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1357,16 +1474,26 @@
           "apiName": "contributions",
           "cardinality": "MANY",
           "displayName": "contributions",
-          "linkTypeRid": "ri.ProviderProfile.provider-makes-contribution.ContributionEntry",
+          "linkTypeRid": "ri.ProviderProfile.provider-submitted-contribution.ContributionEntry",
           "objectTypeApiName": "ContributionEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "balances",
-          "cardinality": "MANY",
-          "displayName": "balances",
-          "linkTypeRid": "ri.ProviderProfile.provider-holds-balance.RewardBalance",
-          "objectTypeApiName": "RewardBalance",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.resource-provider-network-to-repository-anchor.ProviderProfile",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.resource-provider-network-to-canonical-parent.ProviderProfile",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1374,7 +1501,7 @@
         "aliases": [],
         "apiName": "ProviderProfile",
         "datasources": [],
-        "description": "Sealed (E2E encrypted) profile containing provider PII, identity, and contribution preferences.",
+        "description": "Sealed (E2E) record identifying a resource provider on the Itonami network. Contains PII and is readable only by the owner DID.",
         "displayName": "Provider Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1382,8 +1509,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "providerDid",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProviderProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1408,24 +1547,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "encryptedContactInfo": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EncryptedContactInfo",
-            "rid": "ri.ProviderProfile.encryptedContactInfo",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "encryptedDisplayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EncryptedDisplayName",
-            "rid": "ri.ProviderProfile.encryptedDisplayName",
+            "displayName": "EntityId",
+            "rid": "ri.ProviderProfile.entityId",
             "status": {
               "type": "active"
             },
@@ -1456,24 +1583,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSealed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSealed",
-            "rid": "ri.ProviderProfile.isSealed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProviderProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerDid": {
+          "providerAlias": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderDid",
-            "rid": "ri.ProviderProfile.providerDid",
+            "displayName": "ProviderAlias",
+            "rid": "ri.ProviderProfile.providerAlias",
             "status": {
               "type": "active"
             },
@@ -1492,12 +1619,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trustTier": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TrustTier",
-            "rid": "ri.ProviderProfile.trustTier",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProviderProfile.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealedDataDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SealedDataDigest",
+            "rid": "ri.ProviderProfile.sealedDataDigest",
             "status": {
               "type": "active"
             },
@@ -1527,18 +1666,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationStatus",
+            "rid": "ri.ProviderProfile.verificationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ProviderProfile",
         "status": "ACTIVE",
-        "titleProperty": "providerDid"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ResourceListing": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1550,17 +1701,9 @@
           "apiName": "provider",
           "cardinality": "ONE",
           "displayName": "provider",
-          "foreignKeyPropertyApiName": "providerDid",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ProviderProfile.provider-offers-listing.ResourceListing",
           "objectTypeApiName": "ProviderProfile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "statistics",
-          "cardinality": "MANY",
-          "displayName": "statistics",
-          "linkTypeRid": "ri.ResourceListing.listing-aggregates-stats.ContributionStat",
-          "objectTypeApiName": "ContributionStat",
           "status": "ACTIVE"
         }
       ],
@@ -1568,7 +1711,7 @@
         "aliases": [],
         "apiName": "ResourceListing",
         "datasources": [],
-        "description": "A public, plaintext catalog entry describing a resource offering on the marketplace.",
+        "description": "Plaintext public catalog entry describing a resource offering (GPU capacity, storage, data, or location signal) available on the marketplace.",
         "displayName": "Resource Listing",
         "icon": {
           "color": "#2D72D2",
@@ -1576,14 +1719,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "listingId",
+        "primaryKey": "entityId",
         "properties": {
-          "availabilityWindow": {
+          "active": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "AvailabilityWindow",
-            "rid": "ri.ResourceListing.availabilityWindow",
+            "displayName": "Active",
+            "rid": "ri.ResourceListing.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResourceListing.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1626,6 +1781,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ResourceListing.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1650,36 +1817,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPlaintext": {
+          "listingTimestamp": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsPlaintext",
-            "rid": "ri.ResourceListing.isPlaintext",
+            "displayName": "ListingTimestamp",
+            "rid": "ri.ResourceListing.listingTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "listingId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ListingId",
-            "rid": "ri.ResourceListing.listingId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResourceListing.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerDid": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderDid",
-            "rid": "ri.ResourceListing.providerDid",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResourceListing.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1737,14 +1904,14 @@
         },
         "rid": "ri.ResourceListing",
         "status": "ACTIVE",
-        "titleProperty": "listingId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RewardBalance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1753,12 +1920,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "provider",
+          "apiName": "ledgerEntries",
           "cardinality": "ONE",
-          "displayName": "provider",
-          "foreignKeyPropertyApiName": "providerDid",
-          "linkTypeRid": "ri.ProviderProfile.provider-holds-balance.RewardBalance",
-          "objectTypeApiName": "ProviderProfile",
+          "displayName": "ledgerEntries",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RewardLedgerEntry.ledger-entry-updates-balance.RewardBalance",
+          "objectTypeApiName": "RewardLedgerEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1766,7 +1933,7 @@
         "aliases": [],
         "apiName": "RewardBalance",
         "datasources": [],
-        "description": "Sealed aggregate balance for a provider, computed from all finalized ledger entries.",
+        "description": "Sealed (E2E) aggregate balance record for a provider's accumulated rewards. Contains monetary data readable only by the owner DID.",
         "displayName": "Reward Balance",
         "icon": {
           "color": "#2D72D2",
@@ -1774,8 +1941,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "providerDid",
+        "primaryKey": "entityId",
         "properties": {
+          "availableBalance": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AvailableBalance",
+            "rid": "ri.RewardBalance.availableBalance",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RewardBalance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1800,12 +1991,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "encryptedTotalBalance": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EncryptedTotalBalance",
-            "rid": "ri.RewardBalance.encryptedTotalBalance",
+            "displayName": "EntityId",
+            "rid": "ri.RewardBalance.entityId",
             "status": {
               "type": "active"
             },
@@ -1836,36 +2027,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasPendingRewards": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HasPendingRewards",
-            "rid": "ri.RewardBalance.hasPendingRewards",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastUpdatedTimestamp": {
+          "lastSettlementTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdatedTimestamp",
-            "rid": "ri.RewardBalance.lastUpdatedTimestamp",
+            "displayName": "LastSettlementTimestamp",
+            "rid": "ri.RewardBalance.lastSettlementTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderDid",
-            "rid": "ri.RewardBalance.providerDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RewardBalance.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pendingBalance": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PendingBalance",
+            "rid": "ri.RewardBalance.pendingBalance",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RewardBalance.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1895,18 +2098,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "withdrawalEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "WithdrawalEnabled",
+            "rid": "ri.RewardBalance.withdrawalEnabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RewardBalance",
         "status": "ACTIVE",
-        "titleProperty": "providerDid"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RewardLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1918,9 +2133,17 @@
           "apiName": "contribution",
           "cardinality": "ONE",
           "displayName": "contribution",
-          "foreignKeyPropertyApiName": "contributionId",
-          "linkTypeRid": "ri.ContributionEntry.contribution-earns-reward.RewardLedgerEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ContributionEntry.contribution-earns-ledger-entry.RewardLedgerEntry",
           "objectTypeApiName": "ContributionEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "balances",
+          "cardinality": "MANY",
+          "displayName": "balances",
+          "linkTypeRid": "ri.RewardLedgerEntry.ledger-entry-updates-balance.RewardBalance",
+          "objectTypeApiName": "RewardBalance",
           "status": "ACTIVE"
         }
       ],
@@ -1928,7 +2151,7 @@
         "aliases": [],
         "apiName": "RewardLedgerEntry",
         "datasources": [],
-        "description": "Sealed immutable record of a reward transaction issued to a provider.",
+        "description": "Sealed (E2E) financial record tracking individual reward accruals and settlements for a provider. Contains monetary data readable only by the owner DID.",
         "displayName": "Reward Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1936,14 +2159,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ledgerEntryId",
+        "primaryKey": "entityId",
         "properties": {
-          "contributionId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContributionId",
-            "rid": "ri.RewardLedgerEntry.contributionId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RewardLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1974,24 +2197,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "encryptedAmount": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EncryptedAmount",
-            "rid": "ri.RewardLedgerEntry.encryptedAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "encryptedCurrency": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EncryptedCurrency",
-            "rid": "ri.RewardLedgerEntry.encryptedCurrency",
+            "displayName": "EntityId",
+            "rid": "ri.RewardLedgerEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -2022,24 +2233,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFinalized": {
+          "ledgerSequence": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsFinalized",
-            "rid": "ri.RewardLedgerEntry.isFinalized",
+            "displayName": "LedgerSequence",
+            "rid": "ri.RewardLedgerEntry.ledgerSequence",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ledgerEntryId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LedgerEntryId",
-            "rid": "ri.RewardLedgerEntry.ledgerEntryId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RewardLedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RewardLedgerEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rewardAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RewardAmount",
+            "rid": "ri.RewardLedgerEntry.rewardAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Settled",
+            "rid": "ri.RewardLedgerEntry.settled",
             "status": {
               "type": "active"
             },
@@ -2085,57 +2332,179 @@
         },
         "rid": "ri.RewardLedgerEntry",
         "status": "ACTIVE",
-        "titleProperty": "ledgerEntryId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "resourceProviderNetworkGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "resourceProviderNetworkGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.resource-provider-network-to-repository-anchor.ProviderProfile",
+          "objectTypeApiName": "ProviderProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "resourceProviderNetworkDomainItems",
+          "cardinality": "MANY",
+          "displayName": "resourceProviderNetworkDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.resource-provider-network-to-canonical-parent.ProviderProfile",
+          "objectTypeApiName": "ProviderProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiResourceProvider",
-    "description": "Ontology for a decentralized marketplace where providers contribute GPU capacity, storage, data, and location signal in exchange for sealed rewards, enforcing the plaintext/sealed boundary between pub",
-    "displayName": "Etzhayyim Resource Provider Network",
+    "description": "Ontology for a marketplace where providers contribute GPU capacity, storage, data, and location signal in exchange for rewards, enforcing a sealed-data boundary between plaintext catalog entries and e",
+    "displayName": "Itonami Resource Provider Network",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-resource-provider-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
