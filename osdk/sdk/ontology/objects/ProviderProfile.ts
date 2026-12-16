@@ -3,7 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ResourceListing } from './ResourceListing.js';
 import type { ContributionEntry } from './ContributionEntry.js';
-import type { RewardBalance } from './RewardBalance.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +20,35 @@ import type {
 
 export namespace ProviderProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'encryptedContactInfo'
-    | 'encryptedDisplayName'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSealed'
-    | 'providerDid'
+    | 'ontologyVerificationState'
+    | 'providerAlias'
     | 'registrationTimestamp'
-    | 'trustTier'
+    | 'repositoryAnchorId'
+    | 'sealedDataDigest'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationStatus';
 
   export interface Links {
-    readonly balances: RewardBalance.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly contributions: ContributionEntry.ObjectSet;
     readonly listings: ResourceListing.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +64,9 @@ export namespace ProviderProfile {
     /**
      *   property status: active
      *
-     *   display name: 'EncryptedContactInfo'
+     *   display name: 'EntityId'
      */
-    readonly encryptedContactInfo: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EncryptedDisplayName'
-     */
-    readonly encryptedDisplayName: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,15 +82,15 @@ export namespace ProviderProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsSealed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSealed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderDid'
+     *   display name: 'ProviderAlias'
      */
-    readonly providerDid: $PropType['string'];
+    readonly providerAlias: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +100,15 @@ export namespace ProviderProfile {
     /**
      *   property status: active
      *
-     *   display name: 'TrustTier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trustTier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SealedDataDigest'
+     */
+    readonly sealedDataDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,6 +121,12 @@ export namespace ProviderProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationStatus'
+     */
+    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,16 +148,16 @@ export interface ProviderProfile extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ProviderProfile';
-  primaryKeyApiName: 'providerDid';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ProviderProfile.ObjectSet;
     props: ProviderProfile.Props;
     linksType: ProviderProfile.Links;
     strictProps: ProviderProfile.StrictProps;
-    requiredProps: 'providerDid';
+    requiredProps: 'entityId';
     apiName: 'ProviderProfile';
-    description: 'Sealed (E2E encrypted) profile containing provider PII, identity, and contribution preferences.';
+    description: 'Sealed (E2E) record identifying a resource provider on the Itonami network. Contains PII and is readable only by the owner DID.';
     displayName: 'Provider Profile';
     icon: {
       type: 'blueprint';
@@ -150,20 +166,27 @@ export interface ProviderProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      balances: $ObjectMetadata.Link<RewardBalance, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       contributions: $ObjectMetadata.Link<ContributionEntry, true>;
       listings: $ObjectMetadata.Link<ResourceListing, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'providerDid';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +202,9 @@ export interface ProviderProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EncryptedContactInfo'
+       *   display name: 'EntityId'
        */
-      encryptedContactInfo: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EncryptedDisplayName'
-       */
-      encryptedDisplayName: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +220,15 @@ export interface ProviderProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSealed'
+       *   display name: 'OntologyVerificationState'
        */
-      isSealed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderDid'
+       *   display name: 'ProviderAlias'
        */
-      providerDid: $PropertyDef<'string', 'non-nullable', 'single'>;
+      providerAlias: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +238,15 @@ export interface ProviderProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TrustTier'
+       *   display name: 'RepositoryAnchorId'
        */
-      trustTier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SealedDataDigest'
+       */
+      sealedDataDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,10 +259,16 @@ export interface ProviderProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationStatus'
+       */
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ProviderProfile';
     status: 'ACTIVE';
-    titleProperty: 'providerDid';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -249,7 +278,7 @@ export const ProviderProfile = {
   type: 'object',
   apiName: 'ProviderProfile',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'providerDid',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ProviderProfile',

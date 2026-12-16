@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishResourceListing {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    availabilityWindow: {
-      displayName: 'AvailabilityWindow';
+    active: {
+      displayName: 'Active';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     capacityUnits: {
       displayName: 'CapacityUnits';
@@ -35,6 +41,12 @@ export namespace publishResourceListing {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,20 +59,20 @@ export namespace publishResourceListing {
       nullable: false;
       type: 'string';
     };
-    isPlaintext: {
-      displayName: 'IsPlaintext';
+    listingTimestamp: {
+      displayName: 'ListingTimestamp';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    listingId: {
-      displayName: 'ListingId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    providerDid: {
-      displayName: 'ProviderDid';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,10 +104,12 @@ export namespace publishResourceListing {
   };
 
   /**
-   * Create a new plaintext resource listing entry in the public catalog via sdk.write.
+   * Publishes a plaintext resource listing to the public catalog, linking it to the provider's profile.
    */
   export interface Params {
-    readonly availabilityWindow?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly capacityUnits: ActionParam.PrimitiveType<'integer'>;
 
@@ -103,15 +117,17 @@ export namespace publishResourceListing {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPlaintext?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly listingTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly listingId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly providerDid?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly resourceType: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace publishResourceListing {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new plaintext resource listing entry in the public catalog via sdk.write.
+     * Publishes a plaintext resource listing to the public catalog, linking it to the provider's profile.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishResourceListing.Params,
@@ -140,21 +156,23 @@ export namespace publishResourceListing {
 }
 
 /**
- * Create a new plaintext resource listing entry in the public catalog via sdk.write.
+ * Publishes a plaintext resource listing to the public catalog, linking it to the provider's profile.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [availabilityWindow]
+ * @param {ActionParam.PrimitiveType<"boolean">} [active]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} capacityUnits
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPlaintext]
- * @param {ActionParam.PrimitiveType<"string">} listingId
- * @param {ActionParam.PrimitiveType<"string">} [providerDid]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [listingTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} resourceType
  * @param {ActionParam.PrimitiveType<"double">} unitPrice
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +181,7 @@ export namespace publishResourceListing {
 export interface publishResourceListing extends ActionDefinition<publishResourceListing.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishResourceListing';
-    description: 'Create a new plaintext resource listing entry in the public catalog via sdk.write.';
+    description: "Publishes a plaintext resource listing to the public catalog, linking it to the provider's profile.";
     displayName: 'Publish Resource Listing';
     modifiedEntities: {
       ResourceListing: {

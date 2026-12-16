@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitContributionEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capacityDelivered: {
-      displayName: 'CapacityDelivered';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    contributionId: {
-      displayName: 'ContributionId';
+    contributionDigest: {
+      displayName: 'ContributionDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,8 +41,8 @@ export namespace submitContributionEntry {
       nullable: false;
       type: 'boolean';
     };
-    encryptedPayloadRef: {
-      displayName: 'EncryptedPayloadRef';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,11 +59,23 @@ export namespace submitContributionEntry {
       nullable: false;
       type: 'string';
     };
-    providerDid: {
-      displayName: 'ProviderDid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    unitsDelivered: {
+      displayName: 'UnitsDelivered';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,21 +89,15 @@ export namespace submitContributionEntry {
       nullable: false;
       type: 'string';
     };
-    verificationStatus: {
-      displayName: 'VerificationStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Record a sealed contribution with encrypted payload reference via sdk.encryptedWrite.
+   * Records a sealed contribution entry with validation digest binding, linking the contribution to the provider profile.
    */
   export interface Params {
-    readonly capacityDelivered: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly contributionId: ActionParam.PrimitiveType<'string'>;
+    readonly contributionDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly contributionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,25 +105,27 @@ export namespace submitContributionEntry {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly encryptedPayloadRef: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly providerDid?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unitsDelivered: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verificationStatus?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a sealed contribution with encrypted payload reference via sdk.encryptedWrite.
+     * Records a sealed contribution entry with validation digest binding, linking the contribution to the provider profile.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitContributionEntry.Params,
@@ -132,29 +140,30 @@ export namespace submitContributionEntry {
 }
 
 /**
- * Record a sealed contribution with encrypted payload reference via sdk.encryptedWrite.
+ * Records a sealed contribution entry with validation digest binding, linking the contribution to the provider profile.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} capacityDelivered
- * @param {ActionParam.PrimitiveType<"string">} contributionId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contributionDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} contributionTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} encryptedPayloadRef
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [providerDid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} unitsDelivered
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [verificationStatus]
  */
 export interface submitContributionEntry extends ActionDefinition<submitContributionEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitContributionEntry';
-    description: 'Record a sealed contribution with encrypted payload reference via sdk.encryptedWrite.';
+    description: 'Records a sealed contribution entry with validation digest binding, linking the contribution to the provider profile.';
     displayName: 'Submit Contribution Entry';
     modifiedEntities: {
       ContributionEntry: {

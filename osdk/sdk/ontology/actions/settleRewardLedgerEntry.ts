@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace settleRewardLedgerEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contributionId: {
-      displayName: 'ContributionId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,14 +29,8 @@ export namespace settleRewardLedgerEntry {
       nullable: false;
       type: 'boolean';
     };
-    encryptedAmount: {
-      displayName: 'EncryptedAmount';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    encryptedCurrency: {
-      displayName: 'EncryptedCurrency';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +47,35 @@ export namespace settleRewardLedgerEntry {
       nullable: false;
       type: 'string';
     };
-    isFinalized: {
-      displayName: 'IsFinalized';
+    ledgerSequence: {
+      displayName: 'LedgerSequence';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
     };
-    ledgerEntryId: {
-      displayName: 'LedgerEntryId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rewardAmount: {
+      displayName: 'RewardAmount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
+    };
+    settled: {
+      displayName: 'Settled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
     };
     settlementTimestamp: {
       displayName: 'SettlementTimestamp';
@@ -86,26 +98,30 @@ export namespace settleRewardLedgerEntry {
   };
 
   /**
-   * Finalize a reward ledger entry, marking it as irreversible and updating the provider balance.
+   * Marks a pending reward ledger entry as settled and updates the provider's sealed reward balance accordingly.
    */
   export interface Params {
-    readonly contributionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly encryptedAmount: ActionParam.PrimitiveType<'string'>;
-
-    readonly encryptedCurrency: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFinalized?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ledgerSequence?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly ledgerEntryId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rewardAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly settled: ActionParam.PrimitiveType<'boolean'>;
 
     readonly settlementTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,7 +133,7 @@ export namespace settleRewardLedgerEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalize a reward ledger entry, marking it as irreversible and updating the provider balance.
+     * Marks a pending reward ledger entry as settled and updates the provider's sealed reward balance accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: settleRewardLedgerEntry.Params,
@@ -132,21 +148,23 @@ export namespace settleRewardLedgerEntry {
 }
 
 /**
- * Finalize a reward ledger entry, marking it as irreversible and updating the provider balance.
+ * Marks a pending reward ledger entry as settled and updates the provider's sealed reward balance accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [contributionId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} encryptedAmount
- * @param {ActionParam.PrimitiveType<"string">} encryptedCurrency
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFinalized]
- * @param {ActionParam.PrimitiveType<"string">} ledgerEntryId
+ * @param {ActionParam.PrimitiveType<"integer">} [ledgerSequence]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} rewardAmount
+ * @param {ActionParam.PrimitiveType<"boolean">} settled
  * @param {ActionParam.PrimitiveType<"timestamp">} settlementTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace settleRewardLedgerEntry {
 export interface settleRewardLedgerEntry extends ActionDefinition<settleRewardLedgerEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'settleRewardLedgerEntry';
-    description: 'Finalize a reward ledger entry, marking it as irreversible and updating the provider balance.';
+    description: "Marks a pending reward ledger entry as settled and updates the provider's sealed reward balance accordingly.";
     displayName: 'Settle Reward Ledger Entry';
     modifiedEntities: {
       RewardLedgerEntry: {

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ContributionEntry } from './ContributionEntry.js';
+import type { RewardBalance } from './RewardBalance.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,20 +18,23 @@ import type {
 
 export namespace RewardLedgerEntry {
   export type PropertyKeys =
-    | 'contributionId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'encryptedAmount'
-    | 'encryptedCurrency'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFinalized'
-    | 'ledgerEntryId'
+    | 'ledgerSequence'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'rewardAmount'
+    | 'settled'
     | 'settlementTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly balances: RewardBalance.ObjectSet;
     readonly contribution: $SingleLinkAccessor<ContributionEntry>;
   }
 
@@ -38,9 +42,9 @@ export namespace RewardLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ContributionId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contributionId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +60,9 @@ export namespace RewardLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EncryptedAmount'
+     *   display name: 'EntityId'
      */
-    readonly encryptedAmount: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EncryptedCurrency'
-     */
-    readonly encryptedCurrency: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +78,33 @@ export namespace RewardLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsFinalized'
+     *   display name: 'LedgerSequence'
      */
-    readonly isFinalized: $PropType['boolean'] | undefined;
+    readonly ledgerSequence: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RewardAmount'
+     */
+    readonly rewardAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Settled'
+     */
+    readonly settled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +144,16 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RewardLedgerEntry';
-  primaryKeyApiName: 'ledgerEntryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RewardLedgerEntry.ObjectSet;
     props: RewardLedgerEntry.Props;
     linksType: RewardLedgerEntry.Links;
     strictProps: RewardLedgerEntry.StrictProps;
-    requiredProps: 'ledgerEntryId';
+    requiredProps: 'entityId';
     apiName: 'RewardLedgerEntry';
-    description: 'Sealed immutable record of a reward transaction issued to a provider.';
+    description: 'Sealed (E2E) financial record tracking individual reward accruals and settlements for a provider. Contains monetary data readable only by the owner DID.';
     displayName: 'Reward Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -146,24 +162,25 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      balances: $ObjectMetadata.Link<RewardBalance, true>;
       contribution: $ObjectMetadata.Link<ContributionEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContributionId'
+       *   display name: 'CanonicalTargetId'
        */
-      contributionId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +196,9 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EncryptedAmount'
+       *   display name: 'EntityId'
        */
-      encryptedAmount: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EncryptedCurrency'
-       */
-      encryptedCurrency: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +214,33 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFinalized'
+       *   display name: 'LedgerSequence'
        */
-      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ledgerSequence: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RewardAmount'
+       */
+      rewardAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Settled'
+       */
+      settled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +262,7 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
     };
     rid: 'ri.RewardLedgerEntry';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +272,7 @@ export const RewardLedgerEntry = {
   type: 'object',
   apiName: 'RewardLedgerEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RewardLedgerEntry',

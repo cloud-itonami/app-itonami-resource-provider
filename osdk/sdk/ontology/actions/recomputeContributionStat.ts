@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recomputeContributionStat {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aggregationTimestamp: {
-      displayName: 'AggregationTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    contributionCount: {
-      displayName: 'ContributionCount';
+    averageQualityScore: {
+      displayName: 'AverageQualityScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +35,12 @@ export namespace recomputeContributionStat {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,26 +53,32 @@ export namespace recomputeContributionStat {
       nullable: false;
       type: 'string';
     };
-    listingId: {
-      displayName: 'ListingId';
+    lastUpdated: {
+      displayName: 'LastUpdated';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    resourceType: {
-      displayName: 'ResourceType';
+    recomputeCount: {
+      displayName: 'RecomputeCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    statId: {
-      displayName: 'StatId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    totalCapacityContributed: {
-      displayName: 'TotalCapacityContributed';
+    totalUnitsDelivered: {
+      displayName: 'TotalUnitsDelivered';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -86,28 +98,32 @@ export namespace recomputeContributionStat {
   };
 
   /**
-   * Recalculate the plaintext aggregate statistic from verified contributions.
+   * Recalculates plaintext aggregate statistics from sealed contribution entries, updating totals and quality scores.
    */
   export interface Params {
-    readonly aggregationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly averageQualityScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly contributionCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly listingId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly lastUpdated: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly resourceType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly statId: ActionParam.PrimitiveType<'string'>;
+    readonly recomputeCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly totalCapacityContributed: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalUnitsDelivered: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace recomputeContributionStat {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculate the plaintext aggregate statistic from verified contributions.
+     * Recalculates plaintext aggregate statistics from sealed contribution entries, updating totals and quality scores.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recomputeContributionStat.Params,
@@ -132,30 +148,32 @@ export namespace recomputeContributionStat {
 }
 
 /**
- * Recalculate the plaintext aggregate statistic from verified contributions.
+ * Recalculates plaintext aggregate statistics from sealed contribution entries, updating totals and quality scores.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [aggregationTimestamp]
- * @param {ActionParam.PrimitiveType<"integer">} contributionCount
+ * @param {ActionParam.PrimitiveType<"double">} averageQualityScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [listingId]
- * @param {ActionParam.PrimitiveType<"string">} resourceType
- * @param {ActionParam.PrimitiveType<"string">} statId
- * @param {ActionParam.PrimitiveType<"integer">} totalCapacityContributed
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastUpdated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [recomputeCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} totalUnitsDelivered
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recomputeContributionStat extends ActionDefinition<recomputeContributionStat.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recomputeContributionStat';
-    description: 'Recalculate the plaintext aggregate statistic from verified contributions.';
-    displayName: 'Recompute Contribution Statistic';
+    description: 'Recalculates plaintext aggregate statistics from sealed contribution entries, updating totals and quality scores.';
+    displayName: 'Recompute Contribution Stat';
     modifiedEntities: {
       ContributionStat: {
         created: true;

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProviderProfile } from './ProviderProfile.js';
-import type { ContributionStat } from './ContributionStat.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,15 +17,17 @@ import type {
 
 export namespace ResourceListing {
   export type PropertyKeys =
-    | 'availabilityWindow'
+    | 'active'
+    | 'canonicalTargetId'
     | 'capacityUnits'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPlaintext'
-    | 'listingId'
-    | 'providerDid'
+    | 'listingTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resourceType'
     | 'unitPrice'
     | 'updatedAt'
@@ -34,16 +35,21 @@ export namespace ResourceListing {
 
   export interface Links {
     readonly provider: $SingleLinkAccessor<ProviderProfile>;
-    readonly statistics: ContributionStat.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AvailabilityWindow'
+     *   display name: 'Active'
      */
-    readonly availabilityWindow: $PropType['timestamp'] | undefined;
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,6 +71,12 @@ export namespace ResourceListing {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,21 +89,21 @@ export namespace ResourceListing {
     /**
      *   property status: active
      *
-     *   display name: 'IsPlaintext'
+     *   display name: 'ListingTimestamp'
      */
-    readonly isPlaintext: $PropType['boolean'] | undefined;
+    readonly listingTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ListingId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly listingId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderDid'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly providerDid: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +149,16 @@ export interface ResourceListing extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ResourceListing';
-  primaryKeyApiName: 'listingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ResourceListing.ObjectSet;
     props: ResourceListing.Props;
     linksType: ResourceListing.Links;
     strictProps: ResourceListing.StrictProps;
-    requiredProps: 'listingId';
+    requiredProps: 'entityId';
     apiName: 'ResourceListing';
-    description: 'A public, plaintext catalog entry describing a resource offering on the marketplace.';
+    description: 'Plaintext public catalog entry describing a resource offering (GPU capacity, storage, data, or location signal) available on the marketplace.';
     displayName: 'Resource Listing';
     icon: {
       type: 'blueprint';
@@ -155,25 +167,30 @@ export interface ResourceListing extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       provider: $ObjectMetadata.Link<ProviderProfile, false>;
-      statistics: $ObjectMetadata.Link<ContributionStat, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'listingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AvailabilityWindow'
+       *   display name: 'Active'
        */
-      availabilityWindow: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,6 +212,12 @@ export interface ResourceListing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,21 +230,21 @@ export interface ResourceListing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPlaintext'
+       *   display name: 'ListingTimestamp'
        */
-      isPlaintext: $PropertyDef<'boolean', 'nullable', 'single'>;
+      listingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ListingId'
+       *   display name: 'OntologyVerificationState'
        */
-      listingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderDid'
+       *   display name: 'RepositoryAnchorId'
        */
-      providerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +272,7 @@ export interface ResourceListing extends $ObjectTypeDefinition {
     };
     rid: 'ri.ResourceListing';
     status: 'ACTIVE';
-    titleProperty: 'listingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +282,7 @@ export const ResourceListing = {
   type: 'object',
   apiName: 'ResourceListing',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'listingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ResourceListing',

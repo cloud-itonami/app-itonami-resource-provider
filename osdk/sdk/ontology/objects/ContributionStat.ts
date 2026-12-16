@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResourceListing } from './ResourceListing.js';
+import type { ContributionEntry } from './ContributionEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,38 @@ import type {
 
 export namespace ContributionStat {
   export type PropertyKeys =
-    | 'aggregationTimestamp'
-    | 'contributionCount'
+    | 'averageQualityScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'listingId'
-    | 'resourceType'
-    | 'statId'
-    | 'totalCapacityContributed'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'recomputeCount'
+    | 'repositoryAnchorId'
+    | 'totalUnitsDelivered'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly listing: $SingleLinkAccessor<ResourceListing>;
+    readonly contributions: $SingleLinkAccessor<ContributionEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AggregationTimestamp'
+     *   display name: 'AverageQualityScore'
      */
-    readonly aggregationTimestamp: $PropType['timestamp'] | undefined;
+    readonly averageQualityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContributionCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contributionCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +64,12 @@ export namespace ContributionStat {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +82,33 @@ export namespace ContributionStat {
     /**
      *   property status: active
      *
-     *   display name: 'ListingId'
+     *   display name: 'LastUpdated'
      */
-    readonly listingId: $PropType['string'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResourceType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resourceType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatId'
+     *   display name: 'RecomputeCount'
      */
-    readonly statId: $PropType['string'];
+    readonly recomputeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCapacityContributed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalCapacityContributed: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalUnitsDelivered'
+     */
+    readonly totalUnitsDelivered: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +142,17 @@ export interface ContributionStat extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ContributionStat';
-  primaryKeyApiName: 'statId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ContributionStat.ObjectSet;
     props: ContributionStat.Props;
     linksType: ContributionStat.Links;
     strictProps: ContributionStat.StrictProps;
-    requiredProps: 'statId';
+    requiredProps: 'entityId';
     apiName: 'ContributionStat';
-    description: 'Plaintext aggregate statistic derived from contributions, used for public catalog analytics.';
-    displayName: 'Contribution Statistic';
+    description: 'Plaintext aggregate statistics derived from sealed contribution entries. Contains no PII and is readable by the substrate.';
+    displayName: 'Contribution Stat';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface ContributionStat extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      listing: $ObjectMetadata.Link<ResourceListing, false>;
+      contributions: $ObjectMetadata.Link<ContributionEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AggregationTimestamp'
+       *   display name: 'AverageQualityScore'
        */
-      aggregationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      averageQualityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContributionCount'
+       *   display name: 'CanonicalTargetId'
        */
-      contributionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +199,12 @@ export interface ContributionStat extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +217,33 @@ export interface ContributionStat extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ListingId'
+       *   display name: 'LastUpdated'
        */
-      listingId: $PropertyDef<'string', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResourceType'
+       *   display name: 'OntologyVerificationState'
        */
-      resourceType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatId'
+       *   display name: 'RecomputeCount'
        */
-      statId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      recomputeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCapacityContributed'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalCapacityContributed: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalUnitsDelivered'
+       */
+      totalUnitsDelivered: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface ContributionStat extends $ObjectTypeDefinition {
     };
     rid: 'ri.ContributionStat';
     status: 'ACTIVE';
-    titleProperty: 'statId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const ContributionStat = {
   type: 'object',
   apiName: 'ContributionStat',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ContributionStat',

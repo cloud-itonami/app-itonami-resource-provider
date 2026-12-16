@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProviderProfile } from './ProviderProfile.js';
+import type { RewardLedgerEntry } from './RewardLedgerEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,22 +17,38 @@ import type {
 
 export namespace RewardBalance {
   export type PropertyKeys =
+    | 'availableBalance'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'encryptedTotalBalance'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasPendingRewards'
-    | 'lastUpdatedTimestamp'
-    | 'providerDid'
+    | 'lastSettlementTimestamp'
+    | 'ontologyVerificationState'
+    | 'pendingBalance'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'withdrawalEnabled';
 
   export interface Links {
-    readonly provider: $SingleLinkAccessor<ProviderProfile>;
+    readonly ledgerEntries: $SingleLinkAccessor<RewardLedgerEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AvailableBalance'
+     */
+    readonly availableBalance: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,9 +64,9 @@ export namespace RewardBalance {
     /**
      *   property status: active
      *
-     *   display name: 'EncryptedTotalBalance'
+     *   display name: 'EntityId'
      */
-    readonly encryptedTotalBalance: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -66,21 +82,27 @@ export namespace RewardBalance {
     /**
      *   property status: active
      *
-     *   display name: 'HasPendingRewards'
+     *   display name: 'LastSettlementTimestamp'
      */
-    readonly hasPendingRewards: $PropType['boolean'] | undefined;
+    readonly lastSettlementTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdatedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdatedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderDid'
+     *   display name: 'PendingBalance'
      */
-    readonly providerDid: $PropType['string'];
+    readonly pendingBalance: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,6 +115,12 @@ export namespace RewardBalance {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WithdrawalEnabled'
+     */
+    readonly withdrawalEnabled: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -114,16 +142,16 @@ export interface RewardBalance extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RewardBalance';
-  primaryKeyApiName: 'providerDid';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RewardBalance.ObjectSet;
     props: RewardBalance.Props;
     linksType: RewardBalance.Links;
     strictProps: RewardBalance.StrictProps;
-    requiredProps: 'providerDid';
+    requiredProps: 'entityId';
     apiName: 'RewardBalance';
-    description: 'Sealed aggregate balance for a provider, computed from all finalized ledger entries.';
+    description: "Sealed (E2E) aggregate balance record for a provider's accumulated rewards. Contains monetary data readable only by the owner DID.";
     displayName: 'Reward Balance';
     icon: {
       type: 'blueprint';
@@ -132,18 +160,30 @@ export interface RewardBalance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      provider: $ObjectMetadata.Link<ProviderProfile, false>;
+      ledgerEntries: $ObjectMetadata.Link<RewardLedgerEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'providerDid';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AvailableBalance'
+       */
+      availableBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -159,9 +199,9 @@ export interface RewardBalance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EncryptedTotalBalance'
+       *   display name: 'EntityId'
        */
-      encryptedTotalBalance: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +217,27 @@ export interface RewardBalance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasPendingRewards'
+       *   display name: 'LastSettlementTimestamp'
        */
-      hasPendingRewards: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastSettlementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdatedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderDid'
+       *   display name: 'PendingBalance'
        */
-      providerDid: $PropertyDef<'string', 'non-nullable', 'single'>;
+      pendingBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,10 +250,16 @@ export interface RewardBalance extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WithdrawalEnabled'
+       */
+      withdrawalEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.RewardBalance';
     status: 'ACTIVE';
-    titleProperty: 'providerDid';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +269,7 @@ export const RewardBalance = {
   type: 'object',
   apiName: 'RewardBalance',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'providerDid',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RewardBalance',
